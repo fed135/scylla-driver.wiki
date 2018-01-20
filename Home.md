@@ -10,6 +10,6 @@
 
 4- Get the host of your seed `docker exec -it scylla-test nodetool status`
 
-5- Spawn two more nodes `docker run --name scylla-test% -d scylladb/scylla --seeds="<seed ip>"`, make sure to give it a number and put the ip of the seed node in the parameters
+5- Spawn two more nodes `docker run --name scylla-test -d scylladb/scylla --seeds="<seed ip>"`, make sure to give it a number and put the ip of the seed node in the parameters
 
 
