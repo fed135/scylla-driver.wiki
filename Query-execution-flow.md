@@ -5,24 +5,28 @@
 Scope (state A): 
 ```node
 {
-  operation: 'query',
-  statement: 'SELECT * from test.users WHERE uuid = ?',
-  vars: ['1234-1234-1234-1234'],
-  options: {
-    distance: 'local',
-    consistency: 'localOne',
-    limit: 1000,
-    prepare: true
+  body: {
+    statement: 'SELECT * from test.users WHERE uuid = ?',
+    vars: ['1234-1234-1234-1234'],
+    options: {
+      distance: 'local',
+      consistency: 'localOne',
+      limit: 1000,
+      prepare: true
+    },
   },
-  meta: {
+  header: {
+    version: 4,
+    flags: null,
+    streamId: null,
+    opcode: 'query',
+    bodyLength: 0,
     type: 'read',
-    hash: 'abc...'
-    host: null,
-    stream: null
+    hash: 'abc...',
+    host: null
   }
 }
 ```
-
     
 ## 2- Prepared statements collation
 
@@ -38,7 +42,7 @@ Scope: Unchanged
 - Depending on the query's options, we might want to hit a local or a remote host. 
 
 Scope: 
-`+ meta.host`
+`+ header.host`
 
 ## 4- Stream allocation
 
@@ -46,36 +50,13 @@ Scope:
 
 
 Scope: 
-`+ meta.streamId`
+`+ header.streamId`
 
 ## 5- Query encoding
 
 - Based on the opcode the body will first be parsed separately, if snappy is enabled, it will be performed when wrapping the body with the rest of the request
 
-Scope (state B):
-
-```node
-// Before serialization
-{
-  header: {
-    version: 4,
-    flags: 0,
-    streamId: 1,
-    opcode: 'query',
-    bodyLength: 0
-  },
-  body: {
-    statement: 'SELECT * from test.users WHERE uuid = ?',
-    vars: ['1234-1234-1234-1234'],
-    options: {
-      distance: 'local',
-      consistency: 'localOne',
-      limit: 1000,
-      prepare: true
-    }
-  }
-}
-```
+Scope: Unchanged
 
 ## 6- Queuing
 
