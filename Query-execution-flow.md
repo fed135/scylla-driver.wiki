@@ -40,7 +40,7 @@ Scope: Unchanged
 Scope: 
 `+ meta.host`
 
-## 2- Stream allocation
+## 4- Stream allocation
 
 - Provide a stream id for the request
 
@@ -48,7 +48,7 @@ Scope:
 Scope: 
 `+ meta.streamId`
 
-## 3- Query encoding
+## 5- Query encoding
 
 - Based on the opcode the body will first be parsed separately, if snappy is enabled, it will be performed when wrapping the body with the rest of the request
 
@@ -77,7 +77,7 @@ Scope (state B):
 }
 ```
 
-## 4- Queuing
+## 6- Queuing
 
 - The query will be put in a queue until it is ready to be processed. This enables the driver to receive requests while connecting or reconnecting. 
 
@@ -85,13 +85,13 @@ Scope:
 
 `// At this point, we have a buffer`
 
-## 5- Send 
+## 7- Send 
 
 - (optional) Perform call buffering (Nagle's Algorithm)
 
 `// At this point, we have a buffer`
 
-## 6- Decode DB response
+## 8- Decode DB response
 
 - Deserialize the DB's response
 
@@ -112,7 +112,7 @@ Scope (state B):
 }
 ```
 
-## Stream resolution
+## 9- Stream resolution
 
 - Resolve the promise reference in the streams list with the received rows.
 
