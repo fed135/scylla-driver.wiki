@@ -1,5 +1,3 @@
-# scylla-driver
-
 ## Wikis
 
 - [Getting started](https://github.com/fed135/scylla-driver/wiki/Getting-started) - To run a local cluster and getting setupped with the driver
