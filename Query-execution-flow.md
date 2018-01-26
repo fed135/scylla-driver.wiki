@@ -24,7 +24,8 @@ Scope (state A):
     type: 'read',
     hash: 'abc...',
     host: null,
-    keyspace: 'test'
+    keyspace: 'test',
+    table: 'users'
   }
 }
 ```
