@@ -23,7 +23,8 @@ Scope (state A):
     bodyLength: 0,
     type: 'read',
     hash: 'abc...',
-    host: null
+    host: null,
+    keyspace: 'test'
   }
 }
 ```
